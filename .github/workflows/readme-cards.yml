@@ -41,7 +41,7 @@ jobs:
           # "normal" layout, so this card is as tall as the stats card next to it
           options: username=${{ github.repository_owner }}&layout=normal&${{ env.COLORS }}
           path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN }} # same PAT, so languages from private repos are counted too
           fail_on_error: true
 
       # Both project cards reserve 3 lines for the description, so they are the same height

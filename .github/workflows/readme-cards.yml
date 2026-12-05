@@ -29,9 +29,9 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&${{ env.COLORS }}
+          options: username=${{ github.repository_owner }}&show_icons=true&${{ env.COLORS }}
           path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN }} # PAT with repo + read:user scopes, so commits in private repos are counted too
           fail_on_error: true # if GitHub's API has a bad day, keep the old card instead of saving an error card
 
       - name: Top languages card

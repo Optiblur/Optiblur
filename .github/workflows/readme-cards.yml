@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # TEMPORARY: prints only lengths, the token type prefix and counts (never the token or repository names)
+      # TEMPORARY (to be removed): prints only lengths, the token type prefix and counts, never the token or repository names
       - name: Debug STATS_TOKEN (temporary)
         continue-on-error: true
         env:

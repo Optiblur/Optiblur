@@ -25,6 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # TEMPORARY: prints only counts (no repository names) to check what STATS_TOKEN can see
+      - name: Debug STATS_TOKEN (temporary)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          scopes=$(curl -sI -H "Authorization: token $GH_TOKEN" https://api.github.com/user | grep -i '^x-oauth-scopes:' | cut -d' ' -f2- | tr -d '\r')
+          data=$(gh api graphql -f query='query { viewer { login } user(login: "Optiblur") { contributionsCollection { totalCommitContributions restrictedContributionsCount totalRepositoriesWithContributedCommits commitContributionsByRepository(maxRepositories: 100) { repository { isPrivate } contributions { totalCount } } } } }' 2>&1 || true)
+          summary=$(echo "$data" | jq -r '(.errors // [] | map(.message) | join("; ")) as $e | .data.user.contributionsCollection as $c | "viewer=\(.data.viewer.login) commits=\($c.totalCommitContributions) restricted=\($c.restrictedContributionsCount) repos=\($c.totalRepositoriesWithContributedCommits) private_repos=([($c.commitContributionsByRepository // [])[] | select(.repository.isPrivate)] | length) private_commits=([($c.commitContributionsByRepository // [])[] | select(.repository.isPrivate) | .contributions.totalCount] | add // 0) errors=[\($e)]"' 2>&1 || echo "jq failed")
+          echo "::notice title=STATS_TOKEN debug::scopes=[$scopes] $summary"
+
       - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:

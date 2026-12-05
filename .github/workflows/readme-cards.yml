@@ -38,8 +38,8 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          # "normal" layout, so this card is as tall as the stats card next to it
-          options: username=${{ github.repository_owner }}&layout=normal&hide=html&${{ env.COLORS }}
+          # "compact" layout: up to 6 languages in 165 px, the same height the README gives this card
+          options: username=${{ github.repository_owner }}&layout=compact&hide=html&${{ env.COLORS }}
           path: profile/top-langs.svg
           token: ${{ secrets.STATS_TOKEN }} # same PAT, so languages from private repos are counted too
           fail_on_error: true
